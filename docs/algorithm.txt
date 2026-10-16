@@ -1,0 +1,110 @@
+1. Display welcome message
+    1.1 Display "Welcome to the Floridian Tooth Records"
+
+2. Get family data
+    2.1 Get valid family size
+        2.1.1 Repeatedly until family size is between 1 and 6
+            2.1.1.1 Prompt user for family size
+            2.1.1.2 Input family size
+            2.1.1.3 If invalid, display error message
+
+    2.2 Get each family member's data
+        2.2.1 Prepare arrays for family names, teeth, and tooth counts
+        2.2.2 For each family member
+            2.2.2.1 Get family member's name
+                2.2.2.1.1 Prompt user for name
+                2.2.2.1.2 Input name
+                2.2.2.1.3 Store name
+
+            2.2.2.2 For each tooth layer (upper and lower)
+                2.2.2.2.1 Repeatedly until teeth input is valid
+                    2.2.2.2.1.1 Prompt user for teeth
+                    2.2.2.2.1.2 Input teeth string
+                    2.2.2.2.1.3 Convert string to uppercase
+                    2.2.2.2.1.4 Check each tooth character
+                        2.2.2.2.1.4.1 If not I, B, or M, mark input invalid
+                    2.2.2.2.1.5 If invalid tooth types, display error message
+                    2.2.2.2.1.6 Otherwise, if more than 8 teeth, display error message
+                2.2.2.2.2 Store each valid tooth character in teeth array
+                2.2.2.2.3 Store number of recorded teeth
+
+3. Run menu repeatedly until X is selected
+    3.1 Get valid menu option
+        3.1.1 Repeatedly until menu option is valid
+            3.1.1.1 Prompt user for P, E, R, or X
+            3.1.1.2 Input menu option
+            3.1.1.3 Convert option to uppercase
+            3.1.1.4 If option is invalid, display error message
+
+    3.2 Process selected menu option
+        3.2.1 Depending on menu option
+
+            3.2.1.1 For P (Print teeth)
+                3.2.1.1.1 For each family member
+                    3.2.1.1.1.1 Display family member's name
+                    3.2.1.1.1.2 For each tooth layer
+                        3.2.1.1.1.2.1 Display layer name
+                        3.2.1.1.1.2.2 For each recorded tooth
+                            3.2.1.1.1.2.2.1 Display tooth number and type
+
+            3.2.1.2 For E (Extract tooth)
+                3.2.1.2.1 Get valid family member
+                    3.2.1.2.1.1 Repeatedly until name matches a family member
+                        3.2.1.2.1.1.1 Prompt user for name
+                        3.2.1.2.1.1.2 Input name
+                        3.2.1.2.1.1.3 Compare with stored names, ignoring case
+                        3.2.1.2.1.1.4 If no match, display error message
+                    3.2.1.2.1.2 Identify matching family member
+
+                3.2.1.2.2 Get valid tooth layer
+                    3.2.1.2.2.1 Repeatedly until layer is valid
+                        3.2.1.2.2.1.1 Prompt user for U or L
+                        3.2.1.2.2.1.2 Input layer
+                        3.2.1.2.2.1.3 Convert input to uppercase
+                        3.2.1.2.2.1.4 If invalid, display error message
+
+                3.2.1.2.3 Get valid tooth number
+                    3.2.1.2.3.1 Check whether any extractable teeth remain
+                    3.2.1.2.3.2 If none remain, display message
+                    3.2.1.2.3.3 Otherwise, repeatedly until tooth number is valid
+                        3.2.1.2.3.3.1 Prompt user for tooth number
+                        3.2.1.2.3.3.2 Input tooth number
+                        3.2.1.2.3.3.3 If outside recorded range, display error
+                        3.2.1.2.3.3.4 Else if tooth is M, display missing tooth error
+
+                3.2.1.2.4 If a valid tooth was selected
+                    3.2.1.2.4.1 Locate selected tooth
+                    3.2.1.2.4.2 Change tooth type to M
+
+            3.2.1.3 For R (Root canal indices)
+                3.2.1.3.1 Initialize I, B, and M counters to 0
+
+                3.2.1.3.2 For each family member
+                    3.2.1.3.2.1 For each tooth layer
+                        3.2.1.3.2.1.1 For each recorded tooth
+                            3.2.1.3.2.1.1.1 If tooth is I, increment I counter
+                            3.2.1.3.2.1.1.2 Else if tooth is B, increment B counter
+                            3.2.1.3.2.1.1.3 Else if tooth is M, increment M counter
+
+                3.2.1.3.3 Calculate root canal indices
+                    3.2.1.3.3.1 If I is greater than 0
+                        3.2.1.3.3.1.1 Calculate discriminant as B² + 4IM
+                        3.2.1.3.3.1.2 First root is (-B + sqrt(discriminant)) / (2I)
+                        3.2.1.3.3.1.3 Second root is (-B - sqrt(discriminant)) / (2I)
+                    3.2.1.3.3.2 Else if B is greater than 0
+                        3.2.1.3.3.2.1 Calculate single root as M / B
+                    3.2.1.3.3.3 Else if M equals 0
+                        3.2.1.3.3.3.1 Identify infinitely many solutions
+                    3.2.1.3.3.4 Otherwise
+                        3.2.1.3.3.4.1 Identify no solution
+
+                3.2.1.3.4 Display results
+                    3.2.1.3.4.1 If two roots exist, display both to 2 decimal places
+                    3.2.1.3.4.2 Else if one root exists, display root to 2 decimal places
+                    3.2.1.3.4.3 Otherwise, display appropriate message
+
+            3.2.1.4 For X (Exit)
+                3.2.1.4.1 End menu repetition
+
+4. Display exit message
+    4.1 Display "Exiting the Floridian Tooth Records :-)"
