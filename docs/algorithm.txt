@@ -3,18 +3,26 @@
 
 2. Get family data
     2.1 Get valid family size
-        2.1.1 Repeatedly until family size is between 1 and 6
+        2.1.1 Repeatedly until family size is between 1 and 6 inclusive
             2.1.1.1 Prompt user for family size
             2.1.1.2 Input family size
             2.1.1.3 If invalid, display error message
 
     2.2 Get each family member's data
         2.2.1 Prepare arrays for family names, teeth, and tooth counts
+            2.2.1.1 Create a String array for up to 6 family member names
+            2.2.1.2 Create a three-dimensional character array [6][2][8]
+                2.2.1.2.1 First dimension represents family members
+                2.2.1.2.2 Second dimension represents upper and lower layers
+                2.2.1.2.3 Third dimension represents tooth positions
+            2.2.1.3 Create a two-dimensional integer array [6][2]
+                2.2.1.3.1 Track the number of recorded teeth for each member and layer
+
         2.2.2 For each family member
             2.2.2.1 Get family member's name
                 2.2.2.1.1 Prompt user for name
                 2.2.2.1.2 Input name
-                2.2.2.1.3 Store name
+                2.2.2.1.3 Store name in names array
 
             2.2.2.2 For each tooth layer (upper and lower)
                 2.2.2.2.1 Repeatedly until teeth input is valid
@@ -26,7 +34,7 @@
                     2.2.2.2.1.5 If invalid tooth types, display error message
                     2.2.2.2.1.6 Otherwise, if more than 8 teeth, display error message
                 2.2.2.2.2 Store each valid tooth character in teeth array
-                2.2.2.2.3 Store number of recorded teeth
+                2.2.2.2.3 Store number of recorded teeth for selected member and layer
 
 3. Run menu repeatedly until X is selected
     3.1 Get valid menu option
@@ -45,7 +53,7 @@
                     3.2.1.1.1.2 For each tooth layer
                         3.2.1.1.1.2.1 Display layer name
                         3.2.1.1.1.2.2 For each recorded tooth
-                            3.2.1.1.1.2.2.1 Display tooth number and type
+                            3.2.1.1.1.2.2.1 Display tooth number starting at 1 and tooth type
 
             3.2.1.2 For E (Extract tooth)
                 3.2.1.2.1 Get valid family member
@@ -63,16 +71,22 @@
                         3.2.1.2.2.1.3 Convert input to uppercase
                         3.2.1.2.2.1.4 If invalid, display error message
 
-                3.2.1.2.3 Get valid tooth number
-                    3.2.1.2.3.1 Check whether any extractable teeth remain
-                    3.2.1.2.3.2 If none remain, display message
-                    3.2.1.2.3.3 Otherwise, repeatedly until tooth number is valid
-                        3.2.1.2.3.3.1 Prompt user for tooth number
-                        3.2.1.2.3.3.2 Input tooth number
-                        3.2.1.2.3.3.3 If outside recorded range, display error
-                        3.2.1.2.3.3.4 Else if tooth is M, display missing tooth error
+                3.2.1.2.3 Check whether any extractable teeth remain
+                    3.2.1.2.3.1 If none remain
+                        3.2.1.2.3.1.1 Display message and end extraction operation
 
-                3.2.1.2.4 If a valid tooth was selected
+                    3.2.1.2.3.2 Otherwise, repeatedly until an extractable tooth is selected
+                        3.2.1.2.3.2.1 Get valid tooth number
+                            3.2.1.2.3.2.1.1 Repeatedly until number is within recorded range
+                                3.2.1.2.3.2.1.1.1 Prompt user for tooth number
+                                3.2.1.2.3.2.1.1.2 Input tooth number
+                                3.2.1.2.3.2.1.1.3 If outside recorded range, display error message
+
+                        3.2.1.2.3.2.2 Check tooth is present
+                            3.2.1.2.3.2.2.1 If selected tooth is M, display missing tooth message
+                            3.2.1.2.3.2.2.2 Otherwise, accept selected tooth
+
+                3.2.1.2.4 If an extractable tooth was selected, mark selected tooth as M
                     3.2.1.2.4.1 Locate selected tooth
                     3.2.1.2.4.2 Change tooth type to M
 
@@ -104,7 +118,6 @@
                     3.2.1.3.4.3 Otherwise, display appropriate message
 
             3.2.1.4 For X (Exit)
-                3.2.1.4.1 End menu repetition
-
-4. Display exit message
-    4.1 Display "Exiting the Floridian Tooth Records :-)"
+                3.2.1.4.1 Exit Program
+                    3.2.1.4.1.1 Display "Exiting the Floridian Tooth Records :-)"
+                3.2.1.4.2 End menu repetition
