@@ -25,13 +25,15 @@ public class DentalRecords {
      */
     public static void main(String[] args) {
         String[] familyNames = new String[MAX_FAMILY_SIZE];
-        char[][][] teeth = new char[MAX_FAMILY_SIZE][NUMBER_OF_TOOTH_LAYERS][MAX_TEETH_PER_LAYER];
+        char[][][] teeth = new char[MAX_FAMILY_SIZE]
+                [NUMBER_OF_TOOTH_LAYERS][MAX_TEETH_PER_LAYER];
         int[][] toothCounts = new int[MAX_FAMILY_SIZE][NUMBER_OF_TOOTH_LAYERS];
+        int familySize;
 
         System.out.println("Welcome to the Floridian Tooth Records");
         System.out.println("--------------------------------------");
 
-        int familySize = getFamilySize();
+        familySize = getFamilySize();
         getFamilyData(familySize, familyNames, teeth, toothCounts);
         runMenu(familySize, familyNames, teeth, toothCounts);
     }
@@ -42,11 +44,15 @@ public class DentalRecords {
      * @return the validated family size
      */
     public static int getFamilySize() {
-        System.out.printf("%-44s : ", "Please enter number of people in the family");
-        int familySize = keyboard.nextInt();
+        int familySize;
+
+        System.out.printf("%-44s : ",
+                "Please enter number of people in the family");
+        familySize = keyboard.nextInt();
 
         while (familySize < 1 || familySize > MAX_FAMILY_SIZE) {
-            System.out.printf("%-44s : ", "Invalid number of people, try again");
+            System.out.printf("%-44s : ",
+                    "Invalid number of people, try again");
             familySize = keyboard.nextInt();
         }
         return familySize;
@@ -63,17 +69,20 @@ public class DentalRecords {
      */
     public static void getFamilyData(int familySize, String[] familyNames,
                                      char[][][] teeth, int[][] toothCounts) {
-        // Consume the newline remaining after getFamilySize() reads an integer.
         int memberIndex;
+        int layer;
         int toothIndex;
+        String memberName;
+        String toothInput;
+
+        // Consume the newline remaining after getFamilySize() reads an integer.
         keyboard.nextLine();
 
         for (memberIndex = 0; memberIndex < familySize; memberIndex++) {
-            String memberName = getMemberName(memberIndex + 1);
+            memberName = getMemberName(memberIndex + 1);
             familyNames[memberIndex] = memberName;
 
-            for (int layer = 0; layer < NUMBER_OF_TOOTH_LAYERS; layer++) {
-                String toothInput;
+            for (layer = 0; layer < NUMBER_OF_TOOTH_LAYERS; layer++) {
                 if (layer == 0) {
                     toothInput = getValidUpperTeeth(memberName);
                 } else {
@@ -82,7 +91,8 @@ public class DentalRecords {
 
                 toothCounts[memberIndex][layer] = toothInput.length();
                 for (toothIndex = 0; toothIndex < toothInput.length(); toothIndex++) {
-                    teeth[memberIndex][layer][toothIndex] = toothInput.charAt(toothIndex);
+                    teeth[memberIndex][layer][toothIndex] =
+                            toothInput.charAt(toothIndex);
                 }
             }
         }
@@ -95,7 +105,8 @@ public class DentalRecords {
      * @return the entered family member name
      */
     public static String getMemberName(int memberNumber) {
-        System.out.printf("%-44s : ", "Please enter the name for family member " + memberNumber);
+        System.out.printf("%-44s : ",
+                "Please enter the name for family member " + memberNumber);
         return keyboard.nextLine();
     }
 
@@ -129,18 +140,20 @@ public class DentalRecords {
      * @return a validated uppercase tooth string
      */
     public static String getValidTeeth(String memberName, String layerName) {
-        System.out.printf("%-44s : ", "Please enter the " + layerName + " for " + memberName);
         String teethInput;
         boolean validTeeth;
         int toothIndex;
+        char tooth;
 
+        System.out.printf("%-44s : ",
+                "Please enter the " + layerName + " for " + memberName);
         do {
             teethInput = keyboard.nextLine().toUpperCase();
             validTeeth = true;
 
-            // Check character validity before length, matching the sample errors.
+            // Check character validity before length, matching sample errors.
             for (toothIndex = 0; toothIndex < teethInput.length(); toothIndex++) {
-                char tooth = teethInput.charAt(toothIndex);
+                tooth = teethInput.charAt(toothIndex);
                 if (tooth != 'I' && tooth != 'B' && tooth != 'M') {
                     validTeeth = false;
                     break;
@@ -168,9 +181,9 @@ public class DentalRecords {
      */
     public static void runMenu(int familySize, String[] familyNames,
                                char[][][] teeth, int[][] toothCounts) {
-        System.out.println();
         String menuOption;
 
+        System.out.println();
         do {
             menuOption = getValidMenuOption();
             switch (menuOption) {
@@ -200,10 +213,10 @@ public class DentalRecords {
      * @return one of P, E, R, or X
      */
     public static String getValidMenuOption() {
-        System.out.printf("%-44s : ", "(P)rint, (E)xtract, (R)oot, e(X)it");
         String menuOption;
         boolean validOption;
 
+        System.out.printf("%-44s : ", "(P)rint, (E)xtract, (R)oot, e(X)it");
         do {
             menuOption = keyboard.nextLine().toUpperCase();
             validOption = menuOption.equals("P") || menuOption.equals("E")
@@ -227,14 +240,16 @@ public class DentalRecords {
     public static void printTeeth(int familySize, String[] familyNames,
                                   char[][][] teeth, int[][] toothCounts) {
         int memberIndex;
+        int layer;
+        int toothIndex;
+        String layerLabel;
 
         System.out.println();
 
         for (memberIndex = 0; memberIndex < familySize; memberIndex++) {
             System.out.println(familyNames[memberIndex]);
 
-            for (int layer = 0; layer < NUMBER_OF_TOOTH_LAYERS; layer++) {
-                String layerLabel;
+            for (layer = 0; layer < NUMBER_OF_TOOTH_LAYERS; layer++) {
                 if (layer == 0) {
                     layerLabel = "Uppers:";
                 } else {
@@ -242,8 +257,10 @@ public class DentalRecords {
                 }
                 System.out.printf("  %-9s", layerLabel);
 
-                for (int toothIndex = 0; toothIndex < toothCounts[memberIndex][layer]; toothIndex++) {
-                    System.out.printf("%d:%c  ", toothIndex + 1, teeth[memberIndex][layer][toothIndex]);
+                for (toothIndex = 0;
+                     toothIndex < toothCounts[memberIndex][layer]; toothIndex++) {
+                    System.out.printf("%d:%c  ", toothIndex + 1,
+                            teeth[memberIndex][layer][toothIndex]);
                 }
                 System.out.println();
             }
@@ -261,8 +278,12 @@ public class DentalRecords {
      */
     public static void extractTooth(int familySize, String[] familyNames,
                                     char[][][] teeth, int[][] toothCounts) {
-        int memberIndex = findValidFamilyMember(familySize, familyNames);
-        int layer = selectToothLayer();
+        int memberIndex;
+        int layer;
+        int toothNumber;
+
+        memberIndex = findValidFamilyMember(familySize, familyNames);
+        layer = selectToothLayer();
 
         if (!hasExtractableTooth(teeth, toothCounts, memberIndex, layer)) {
             System.out.println();
@@ -270,7 +291,8 @@ public class DentalRecords {
             return;
         }
 
-        int toothNumber = getValidToothNumber(teeth, toothCounts, memberIndex, layer);
+        toothNumber = getValidToothNumber(teeth, toothCounts,
+                memberIndex, layer);
         markSelectedToothAsMissing(teeth, memberIndex, layer, toothNumber);
     }
 
@@ -283,11 +305,13 @@ public class DentalRecords {
      * @return index of the selected family member
      */
     public static int findValidFamilyMember(int familySize, String[] familyNames) {
-        System.out.printf("%-44s : ", "Which family member");
         int memberIndex = -1;
         int index;
+        String selectedName;
+
+        System.out.printf("%-44s : ", "Which family member");
         do {
-            String selectedName = keyboard.nextLine();
+            selectedName = keyboard.nextLine();
             for (index = 0 ; index < familySize; index++) {
                 if (selectedName.equalsIgnoreCase(familyNames[index])) {
                     memberIndex = index;
@@ -295,7 +319,8 @@ public class DentalRecords {
                 }
             }
             if (memberIndex == -1) {
-                System.out.printf("%-44s : ", "Invalid family member, try again");
+                System.out.printf("%-44s : ",
+                        "Invalid family member, try again");
             }
         } while (memberIndex == -1);
 
@@ -308,8 +333,9 @@ public class DentalRecords {
      * @return 0 for upper teeth, or 1 for lower teeth
      */
     public static int selectToothLayer() {
-        System.out.printf("%-44s : ", "Which tooth layer (U)pper or (L)ower");
         String selectedLayer;
+
+        System.out.printf("%-44s : ", "Which tooth layer (U)pper or (L)ower");
         do {
             selectedLayer = keyboard.nextLine().toUpperCase();
             if (!selectedLayer.equals("U") && !selectedLayer.equals("L")) {
@@ -357,10 +383,10 @@ public class DentalRecords {
      */
     public static int getValidToothNumber(char[][][] teeth, int[][] toothCounts,
                                           int memberIndex, int layer) {
-        System.out.printf("%-44s : ", "Which tooth number ");
         int toothNumber;
         boolean validTooth;
 
+        System.out.printf("%-44s : ", "Which tooth number ");
         do {
             validTooth = false;
             toothNumber = keyboard.nextInt();
@@ -414,7 +440,8 @@ public class DentalRecords {
      * @param teeth recorded tooth types
      * @param toothCounts recorded number of teeth for each member and layer
      */
-    public static void calculateRoots(int familySize, char[][][] teeth, int[][] toothCounts) {
+    public static void calculateRoots(int familySize, char[][][] teeth,
+                                      int[][] toothCounts) {
         int[] toothTypeTotals = countAllTeeth(familySize, teeth, toothCounts);
         double[] roots = calculateQuadraticRoots(toothTypeTotals);
         displayRootCanalIndices(toothTypeTotals, roots);
@@ -428,16 +455,19 @@ public class DentalRecords {
      * @param toothCounts recorded number of teeth for each member and layer
      * @return counts stored in I, B, M order
      */
-    public static int[] countAllTeeth(int familySize, char[][][] teeth, int[][] toothCounts) {
+    public static int[] countAllTeeth(int familySize, char[][][] teeth,
+                                      int[][] toothCounts) {
         int[] totals = new int[NUMBER_OF_TOOTH_TYPES];
         int memberIndex;
         int layer;
         int toothIndex;
+        char tooth;
 
         for (memberIndex = 0; memberIndex < familySize; memberIndex++) {
             for (layer = 0; layer < NUMBER_OF_TOOTH_LAYERS; layer++) {
-                for (toothIndex = 0; toothIndex < toothCounts[memberIndex][layer]; toothIndex++) {
-                    char tooth = teeth[memberIndex][layer][toothIndex];
+                for (toothIndex = 0;
+                     toothIndex < toothCounts[memberIndex][layer]; toothIndex++) {
+                    tooth = teeth[memberIndex][layer][toothIndex];
                     if (tooth == 'I') {
                         totals[INCISOR_INDEX]++;
                     } else if (tooth == 'B') {
@@ -463,11 +493,14 @@ public class DentalRecords {
         int iCount = toothTypeTotals[INCISOR_INDEX];
         int bCount = toothTypeTotals[BICUSPID_INDEX];
         int mCount = toothTypeTotals[MISSING_INDEX];
+        double discriminant;
+        double root1;
+        double root2;
 
         if (iCount > 0) {
-            double discriminant = Math.pow(bCount, 2) + 4.0 * iCount * mCount;
-            double root1 = (-bCount + Math.sqrt(discriminant)) / (2.0 * iCount);
-            double root2 = (-bCount - Math.sqrt(discriminant)) / (2.0 * iCount);
+            discriminant = Math.pow(bCount, 2) + 4.0 * iCount * mCount;
+            root1 = (-bCount + Math.sqrt(discriminant)) / (2.0 * iCount);
+            root2 = (-bCount - Math.sqrt(discriminant)) / (2.0 * iCount);
             return new double[]{root1, root2};
         } else if (bCount > 0) {
             return new double[]{(double) mCount / bCount};
