@@ -1,123 +1,191 @@
-1. Display welcome message
-    1.1 Display "Welcome to the Floridian Tooth Records"
+Dental Records - Algorithm
 
-2. Get family data
-    2.1 Get valid family size
-        2.1.1 Repeatedly until family size is between 1 and 6 inclusive
-            2.1.1.1 Prompt user for family size
-            2.1.1.2 Input family size
-            2.1.1.3 If invalid, display error message
+1. Start Dental Records program (main)
+    1.1 Create an array for up to 6 family member names.
+    1.2 Create a three-dimensional character array [6][2][8] for the teeth.
+        1.2.1 Dimension 1 identifies the family member.
+        1.2.2 Dimension 2 identifies the upper (0) or lower (1) tooth layer.
+        1.2.3 Dimension 3 identifies the tooth position within a layer.
+    1.3 Create a two-dimensional integer array [6][2] to store the number
+        of recorded teeth for each family member and layer.
+    1.4 Display the welcome message: "Welcome to the Floridian Tooth Records".
+    1.5 Call getFamilySize and save the validated family size.
+    1.6 Call getFamilyData to collect and store the family's dental records.
+    1.7 Call runMenu to process user choices until the user exits.
 
-    2.2 Get each family member's data
-        2.2.1 Prepare arrays for family names, teeth, and tooth counts
-            2.2.1.1 Create a String array for up to 6 family member names
-            2.2.1.2 Create a three-dimensional character array [6][2][8]
-                2.2.1.2.1 First dimension represents family members
-                2.2.1.2.2 Second dimension represents upper and lower layers
-                2.2.1.2.3 Third dimension represents tooth positions
-            2.2.1.3 Create a two-dimensional integer array [6][2]
-                2.2.1.3.1 Track the number of recorded teeth for each member and layer
+2. Get valid family size (getFamilySize)
+    2.1 Prompt for the number of people in the family.
+    2.2 Read the family size as an integer.
+    2.3 While the family size is less than 1 or greater than 6:
+        2.3.1 Display an invalid family size message.
+        2.3.2 Read another integer.
+    2.4 Return the validated family size.
 
-        2.2.2 For each family member
-            2.2.2.1 Get family member's name
-                2.2.2.1.1 Prompt user for name
-                2.2.2.1.2 Input name
-                2.2.2.1.3 Store name in names array
+3. Get family data (getFamilyData)
+    3.1 Consume the newline remaining after the integer family-size input.
+    3.2 For each family member from index 0 through familySize - 1:
+        3.2.1 Call getMemberName using the displayed member number (index + 1).
+        3.2.2 Store the returned name in the family names array.
+        3.2.3 For each tooth layer, 0 for upper and 1 for lower:
+            3.2.3.1 If the layer is 0, call getValidUpperTeeth with the name.
+            3.2.3.2 Otherwise, call getValidLowerTeeth with the name.
+            3.2.3.3 Store the returned string length in toothCounts
+                    for that family member and layer.
+            3.2.3.4 For every character of the returned tooth string:
+                3.2.3.4.1 Store the character in the corresponding position
+                          of the three-dimensional teeth array.
 
-            2.2.2.2 For each tooth layer (upper and lower)
-                2.2.2.2.1 Repeatedly until teeth input is valid
-                    2.2.2.2.1.1 Prompt user for teeth
-                    2.2.2.2.1.2 Input teeth string
-                    2.2.2.2.1.3 Convert string to uppercase
-                    2.2.2.2.1.4 Check each tooth character
-                        2.2.2.2.1.4.1 If not I, B, or M, mark input invalid
-                    2.2.2.2.1.5 If invalid tooth types, display error message
-                    2.2.2.2.1.6 Otherwise, if more than 8 teeth, display error message
-                2.2.2.2.2 Store each valid tooth character in teeth array
-                2.2.2.2.3 Store number of recorded teeth for selected member and layer
+    3.3 Get member's name (getMemberName)
+        3.3.1 Prompt for the specified family member's name.
+        3.3.2 Read the name as a line of text.
+        3.3.3 Return the entered name.
 
-3. Run menu repeatedly until X is selected
-    3.1 Get valid menu option
-        3.1.1 Repeatedly until menu option is valid
-            3.1.1.1 Prompt user for P, E, R, or X
-            3.1.1.2 Input menu option
-            3.1.1.3 Convert option to uppercase
-            3.1.1.4 If option is invalid, display error message
+    3.4 Get valid upper teeth (getValidUpperTeeth)
+        3.4.1 Call getValidTeeth with the member's name and "uppers".
+        3.4.2 Return the validated uppercase tooth string.
 
-    3.2 Process selected menu option
-        3.2.1 Depending on menu option
+    3.5 Get valid lower teeth (getValidLowerTeeth)
+        3.5.1 Call getValidTeeth with the member's name and "lowers".
+        3.5.2 Return the validated uppercase tooth string.
 
-            3.2.1.1 For P (Print teeth)
-                3.2.1.1.1 For each family member
-                    3.2.1.1.1.1 Display family member's name
-                    3.2.1.1.1.2 For each tooth layer
-                        3.2.1.1.1.2.1 Display layer name
-                        3.2.1.1.1.2.2 For each recorded tooth
-                            3.2.1.1.1.2.2.1 Display tooth number starting at 1 and tooth type
+    3.6 Get valid tooth string (getValidTeeth; shared by upper and lower)
+        3.6.1 Prompt for the indicated tooth layer of the family member.
+        3.6.2 Repeat until the tooth string is valid:
+            3.6.2.1 Read the string and convert it to uppercase.
+            3.6.2.2 Initially assume the tooth types are valid.
+            3.6.2.3 Examine each character in the string:
+                3.6.2.3.1 If it is not I, B, or M, mark the string invalid
+                          and stop checking characters.
+            3.6.2.4 If a character is invalid, display the invalid-types prompt.
+            3.6.2.5 Otherwise, if the string contains more than 8 characters,
+                    display the too-many-teeth prompt and mark it invalid.
+        3.6.3 Return the validated uppercase string.
+        3.6.4 An empty string is accepted by the current implementation.
 
-            3.2.1.2 For E (Extract tooth)
-                3.2.1.2.1 Get valid family member
-                    3.2.1.2.1.1 Repeatedly until name matches a family member
-                        3.2.1.2.1.1.1 Prompt user for name
-                        3.2.1.2.1.1.2 Input name
-                        3.2.1.2.1.1.3 Compare with stored names, ignoring case
-                        3.2.1.2.1.1.4 If no match, display error message
-                    3.2.1.2.1.2 Identify matching family member
+4. Run menu (runMenu)
+    4.1 Repeat:
+        4.1.1 Call getValidMenuOption and save its returned option.
+        4.1.2 If the option is P, call printTeeth and print a blank line.
+        4.1.3 If the option is E, call extractTooth and print a blank line.
+        4.1.4 If the option is R, call calculateRoots and print a blank line.
+        4.1.5 If the option is X:
+            4.1.5.1 Display a blank line.
+            4.1.5.2 Display "Exiting the Floridian Tooth Records :-)".
+    4.2 Until the option is X; then end the program.
 
-                3.2.1.2.2 Get valid tooth layer
-                    3.2.1.2.2.1 Repeatedly until layer is valid
-                        3.2.1.2.2.1.1 Prompt user for U or L
-                        3.2.1.2.2.1.2 Input layer
-                        3.2.1.2.2.1.3 Convert input to uppercase
-                        3.2.1.2.2.1.4 If invalid, display error message
+    4.3 Get valid menu option (getValidMenuOption)
+        4.3.1 Prompt for (P)rint, (E)xtract, (R)oot, or e(X)it.
+        4.3.2 Repeat until the option is one of P, E, R, or X:
+            4.3.2.1 Read a line of input and convert it to uppercase.
+            4.3.2.2 If invalid, display the invalid-menu-option prompt.
+        4.3.3 Return the validated uppercase option.
 
-                3.2.1.2.3 Check whether any extractable teeth remain
-                    3.2.1.2.3.1 If none remain
-                        3.2.1.2.3.1.1 Display message and end extraction operation
+5. Print teeth records (printTeeth)
+    5.1 Display a blank line.
+    5.2 For each actual family member:
+        5.2.1 Display the member's name.
+        5.2.2 For each of the two tooth layers:
+            5.2.2.1 Display "Uppers:" for layer 0 or "Lowers:" for layer 1.
+            5.2.2.2 For tooth positions 0 through the recorded tooth count - 1:
+                5.2.2.2.1 Display the tooth's number (position + 1) and type.
+            5.2.2.3 Move to a new line after that layer.
 
-                    3.2.1.2.3.2 Otherwise, repeatedly until an extractable tooth is selected
-                        3.2.1.2.3.2.1 Get valid tooth number
-                            3.2.1.2.3.2.1.1 Repeatedly until number is within recorded range
-                                3.2.1.2.3.2.1.1.1 Prompt user for tooth number
-                                3.2.1.2.3.2.1.1.2 Input tooth number
-                                3.2.1.2.3.2.1.1.3 If outside recorded range, display error message
+6. Extract tooth (extractTooth)
+    6.1 Call findValidFamilyMember and save the selected member index.
+    6.2 Call selectToothLayer and save the selected layer index.
+    6.3 Call hasExtractableTooth for this member and layer.
+        6.3.1 If no tooth can be extracted:
+            6.3.1.1 Display a blank line and "All teeth are missing".
+            6.3.1.2 End this extraction operation and return to the menu.
+    6.4 Otherwise, call getValidToothNumber and save its returned number.
+    6.5 Call markSelectedToothAsMissing using the member, layer, and number.
 
-                        3.2.1.2.3.2.2 Check tooth is present
-                            3.2.1.2.3.2.2.1 If selected tooth is M, display missing tooth message
-                            3.2.1.2.3.2.2.2 Otherwise, accept selected tooth
+    6.6 Find valid family member (findValidFamilyMember)
+        6.6.1 Prompt for the family member's name.
+        6.6.2 Initially indicate that no member has been found.
+        6.6.3 Repeat until a member is found:
+            6.6.3.1 Read a name.
+            6.6.3.2 Search only the recorded family members.
+                6.6.3.2.1 Compare names without regard to letter case.
+                6.6.3.2.2 If one matches, save its index and stop searching.
+            6.6.3.3 If no match is found, display an invalid-member prompt.
+        6.6.4 Return the matching member index.
 
-                3.2.1.2.4 If an extractable tooth was selected, mark selected tooth as M
-                    3.2.1.2.4.1 Locate selected tooth
-                    3.2.1.2.4.2 Change tooth type to M
+    6.7 Select tooth layer (selectToothLayer)
+        6.7.1 Prompt for U (upper) or L (lower).
+        6.7.2 Repeat until a valid letter is entered:
+            6.7.2.1 Read the letter and convert it to uppercase.
+            6.7.2.2 If it is neither U nor L, display an invalid-layer prompt.
+        6.7.3 Return 0 for U or 1 for L.
 
-            3.2.1.3 For R (Root canal indices)
-                3.2.1.3.1 Initialize I, B, and M counters to 0
+    6.8 Check for extractable teeth (hasExtractableTooth)
+        6.8.1 For every recorded tooth in the selected member's layer:
+            6.8.1.1 If the tooth type is not M, return true.
+        6.8.2 If no non-missing tooth was found, return false.
+        6.8.3 A layer containing zero recorded teeth also returns false.
 
-                3.2.1.3.2 For each family member
-                    3.2.1.3.2.1 For each tooth layer
-                        3.2.1.3.2.1.1 For each recorded tooth
-                            3.2.1.3.2.1.1.1 If tooth is I, increment I counter
-                            3.2.1.3.2.1.1.2 Else if tooth is B, increment B counter
-                            3.2.1.3.2.1.1.3 Else if tooth is M, increment M counter
+    6.9 Get valid tooth number (getValidToothNumber)
+        6.9.1 Prompt for a tooth number.
+        6.9.2 Repeat until the selection is valid:
+            6.9.2.1 Read the tooth number as an integer.
+            6.9.2.2 If it is less than 1 or greater than the number of
+                    recorded teeth in this layer, display an invalid-number prompt.
+            6.9.2.3 Otherwise, call checkToothIsPresent.
+                6.9.2.3.1 If the tooth is missing, display a missing-tooth prompt.
+                6.9.2.3.2 Otherwise, accept the number.
+        6.9.3 Consume the newline remaining after the integer input.
+        6.9.4 Return the valid one-based tooth number.
 
-                3.2.1.3.3 Calculate root canal indices
-                    3.2.1.3.3.1 If I is greater than 0
-                        3.2.1.3.3.1.1 Calculate discriminant as B² + 4IM
-                        3.2.1.3.3.1.2 First root is (-B + sqrt(discriminant)) / (2I)
-                        3.2.1.3.3.1.3 Second root is (-B - sqrt(discriminant)) / (2I)
-                    3.2.1.3.3.2 Else if B is greater than 0
-                        3.2.1.3.3.2.1 Calculate single root as M / B
-                    3.2.1.3.3.3 Else if M equals 0
-                        3.2.1.3.3.3.1 Identify infinitely many solutions
-                    3.2.1.3.3.4 Otherwise
-                        3.2.1.3.3.4.1 Identify no solution
+    6.10 Check selected tooth is present (checkToothIsPresent)
+        6.10.1 Locate the tooth at index (tooth number - 1) in the selected layer.
+        6.10.2 Return true if its type is not M; otherwise return false.
 
-                3.2.1.3.4 Display results
-                    3.2.1.3.4.1 If two roots exist, display both to 2 decimal places
-                    3.2.1.3.4.2 Else if one root exists, display root to 2 decimal places
-                    3.2.1.3.4.3 Otherwise, display appropriate message
+    6.11 Mark selected tooth as missing (markSelectedToothAsMissing)
+        6.11.1 Convert the selected tooth number to array index (number - 1).
+        6.11.2 Change that tooth's type to M in the teeth array.
+        6.11.3 Keep toothCounts unchanged so tooth numbering is preserved.
 
-            3.2.1.4 For X (Exit)
-                3.2.1.4.1 Exit Program
-                    3.2.1.4.1.1 Display "Exiting the Floridian Tooth Records :-)"
-                3.2.1.4.2 End menu repetition
+7. Calculate root canal indices (calculateRoots)
+    7.1 Call countAllTeeth to obtain counts of I, B, and M teeth.
+    7.2 Call calculateQuadraticRoots using those tooth counts.
+    7.3 Call displayRootCanalIndices using the counts and returned roots.
+
+    7.4 Count all teeth (countAllTeeth)
+        7.4.1 Create a three-element integer totals array initially containing zeros.
+            7.4.1.1 Position 0 represents the I count.
+            7.4.1.2 Position 1 represents the B count.
+            7.4.1.3 Position 2 represents the M count.
+        7.4.2 For each actual family member:
+            7.4.2.1 For each upper and lower layer:
+                7.4.2.1.1 For each recorded tooth in that layer:
+                    7.4.2.1.1.1 If I, increment the I count.
+                    7.4.2.1.1.2 Else if B, increment the B count.
+                    7.4.2.1.1.3 Else if M, increment the M count.
+        7.4.3 Return the totals array in I, B, M order.
+
+    7.5 Calculate quadratic roots (calculateQuadraticRoots)
+        7.5.1 Read I, B, and M counts from the totals array.
+        7.5.2 Solve the equation I*x^2 + B*x - M = 0.
+        7.5.3 If I > 0:
+            7.5.3.1 Calculate discriminant D = B^2 + 4*I*M.
+            7.5.3.2 Calculate root 1 = (-B + sqrt(D)) / (2*I).
+            7.5.3.3 Calculate root 2 = (-B - sqrt(D)) / (2*I).
+            7.5.3.4 Return a two-element array containing both roots.
+        7.5.4 Otherwise, if B > 0:
+            7.5.4.1 Calculate the single root M / B using decimal division.
+            7.5.4.2 Return a one-element array containing the root.
+        7.5.5 Otherwise, return an empty roots array.
+            7.5.5.1 The display method will distinguish infinitely many
+                    solutions from no solutions using the missing count.
+
+    7.6 Display root canal indices (displayRootCanalIndices)
+        7.6.1 If the roots array contains two values:
+            7.6.1.1 Display both root canal indices to two decimal places.
+        7.6.2 Otherwise, if the array contains one value:
+            7.6.2.1 Display the single root canal index to two decimal places.
+        7.6.3 Otherwise, if the missing-tooth count M is 0:
+            7.6.3.1 Display "Infinitely many solutions".
+        7.6.4 Otherwise:
+            7.6.4.1 Display "No Solutions".
+
+8. End program after the user selects X in the menu.
