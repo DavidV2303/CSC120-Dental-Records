@@ -19,11 +19,11 @@ The program manages dental records for a family, allowing users to view dental i
 - Git and GitHub
 
 ## Project Structure
-- `docs/` — Project analysis, structure chart, and pseudocode.
-- `src/` — Java source code (to be added during implementation).
+- `Dental Records/src/` — Complete Java source code.
+- `docs/` — Structure chart, algorithm, and generated JavaDoc HTML.
 
 ## Development Status
-In progress — Planning and design phase.
+Complete — Implemented, documented, and tested.
 
 ## Author
 David Vega
